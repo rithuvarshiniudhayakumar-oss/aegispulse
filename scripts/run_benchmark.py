@@ -15,7 +15,7 @@ from storage.database import Database  # noqa: E402
 def main(n_seeds=10):
     with tempfile.TemporaryDirectory() as tmp:
         report = IncidentEngine(Database(f"{tmp}/bench.db")).benchmark(n_seeds)
-    (ROOT / "docs" / "benchmark.json").write_text(json.dumps(report, indent=2))
+        (ROOT / "docs" / "benchmark.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     det = report["detector_point_level"]
     lines = [
@@ -34,10 +34,10 @@ def main(n_seeds=10):
     block = "\n".join(lines)
 
     readme = ROOT / "README.md"
-    text = readme.read_text()
+    text = readme.read_text(encoding="utf-8")
     text = re.sub(r"(<!-- BENCHMARK:START -->).*?(<!-- BENCHMARK:END -->)",
                   lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", text, flags=re.S)
-    readme.write_text(text)
+    readme.write_text(text, encoding="utf-8")
     print(block)
 
 

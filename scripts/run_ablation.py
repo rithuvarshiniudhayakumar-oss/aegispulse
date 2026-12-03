@@ -25,7 +25,7 @@ def main(n_seeds=30):
                          for s in seeds)
             rows.append(f"| {name} | {without / n_seeds:.3f} | {with_t / n_seeds:.3f} |")
     table = f"Root-cause top-1 accuracy over {n_seeds} seeds per scenario.\n\n" + "\n".join(rows)
-    (ROOT / "docs" / "ablation.md").write_text(table + "\n")
+        (ROOT / "docs" / "ablation.md").write_text(table + "\n", encoding="utf-8")
     print(table)
 
 
