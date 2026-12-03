@@ -9,7 +9,7 @@
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED)
 
 ![AegisPulse topology map: a Database Overload with the root cause ringed in red](docs/assets/topology-database.png)
-
+**[Live demo](https://YOUR-APP.streamlit.app)** (free tier: the first load can take up to a minute while the API wakes up)
 *Topology view during a Database Overload. Colour is the anomaly score, and the red ring marks the likely root cause.*
 
 ## What it does
