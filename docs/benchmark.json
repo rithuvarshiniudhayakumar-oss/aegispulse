@@ -1,22 +1,23 @@
 {
   "detector_point_level": {
-    "precision": 0.952,
-    "recall": 0.842,
-    "f1": 0.894,
-    "false_positive_rate": 0.0059,
-    "samples": 15000,
+    "precision": 0.954,
+    "recall": 0.855,
+    "f1": 0.902,
+    "false_positive_rate": 0.0058,
+    "samples": 18000,
     "confusion": {
-      "tp": 1550,
-      "fp": 78,
-      "tn": 13082,
-      "fn": 290
+      "tp": 1899,
+      "fp": 91,
+      "tn": 15689,
+      "fn": 321
     }
   },
   "root_cause_top1_accuracy": {
     "Database Overload": 1.0,
     "Payment Service Failure": 1.0,
     "API Gateway Degradation": 1.0,
-    "Notification Failure": 1.0
+    "Notification Failure": 1.0,
+    "User Service Failure": 1.0
   },
   "normal_ops_false_alarm_rate": 0.0,
   "seeds": 10,
