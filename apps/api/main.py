@@ -5,8 +5,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, HTTPException, Query, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel
-
-from core.config import get_db_path
+from core.config import DEPENDENCIES, SERVICES, get_db_path
 from core.logging import get_logger
 from incident.engine import IncidentEngine
 from simulator.failures import SCENARIOS
@@ -61,6 +60,14 @@ def health():
 @app.get("/scenarios")
 def scenarios():
     return [{"name": f.name, "root_service": f.root} for f in SCENARIOS.values()]
+
+@app.get("/topology")
+def topology():
+    """Service dependency graph. An edge A -> B means 'A depends on B'."""
+    return {
+        "nodes": SERVICES,
+        "edges": [{"source": a, "target": b} for a, b in DEPENDENCIES],
+    }
 
 
 @app.post("/simulate")
