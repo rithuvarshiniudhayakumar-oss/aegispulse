@@ -47,3 +47,17 @@ def attenuation_map(failure: Failure) -> dict:
         distance = nx.shortest_path_length(graph, svc, failure.root)
         result[svc] = 0.5 ** distance
     return result
+
+
+PROPAGATION_DELAY = 2  # minutes for a failure to reach each extra hop
+
+
+def hop_distance_map(failure: Failure) -> dict:
+    """service -> number of hops from the root (0 for the root itself)."""
+    if failure.root is None:
+        return {}
+    graph = build_graph()
+    result = {failure.root: 0}
+    for svc in nx.ancestors(graph, failure.root):
+        result[svc] = nx.shortest_path_length(graph, svc, failure.root)
+    return result

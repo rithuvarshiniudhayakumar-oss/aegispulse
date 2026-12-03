@@ -1,15 +1,15 @@
 {
   "detector_point_level": {
-    "precision": 0.956,
-    "recall": 0.837,
-    "f1": 0.893,
+    "precision": 0.952,
+    "recall": 0.842,
+    "f1": 0.894,
     "false_positive_rate": 0.0059,
     "samples": 15000,
     "confusion": {
-      "tp": 1674,
-      "fp": 77,
-      "tn": 12923,
-      "fn": 326
+      "tp": 1550,
+      "fp": 78,
+      "tn": 13082,
+      "fn": 290
     }
   },
   "root_cause_top1_accuracy": {
