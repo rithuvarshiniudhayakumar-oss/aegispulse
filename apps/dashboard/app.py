@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.express as px
 import requests
 import streamlit as st
+from topology import build_topology_figure
 
 API = os.getenv("AEGISPULSE_API", "http://localhost:8000")
 st.set_page_config(page_title="AegisPulse", page_icon="🛡️", layout="wide")
@@ -37,8 +38,8 @@ with st.sidebar:
                    "include_timeseries": True}
         st.session_state["result"] = call("POST", "/simulate", json=payload)
 
-tab_overview, tab_metrics, tab_incidents, tab_bench = st.tabs(
-    ["Overview", "Metrics", "Incidents", "Benchmark"])
+tab_overview, tab_topology, tab_metrics, tab_incidents, tab_bench = st.tabs(
+    ["Overview", "Topology", "Metrics", "Incidents", "Benchmark"])
 result = st.session_state.get("result")
 
 with tab_overview:
@@ -68,7 +69,20 @@ with tab_overview:
                                 use_container_width=True)
             else:
                 st.success("No anomalous services.")
-
+with tab_topology:
+    topo = call("GET", "/topology")
+    if topo:
+        if not result:
+            st.info("Run a monitoring cycle to colour the map by anomaly score.")
+        st.plotly_chart(
+            build_topology_figure(
+                topo,
+                result["services"] if result else None,
+                result["root_cause_ranking"] if result else None,
+                result["root_cause"] if result else None),
+            use_container_width=True)
+        st.caption("Arrows point from a service to the services it depends on. "
+                   "Colour shows anomaly score; the red ring marks the likely root cause.")
 with tab_metrics:
     if not result:
         st.info("Run a cycle first.")
