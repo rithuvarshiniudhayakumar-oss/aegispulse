@@ -33,7 +33,7 @@ class IncidentEngine:
         self.detector = detector or build_default_detector()
         self.graph = build_graph()
 
-    def analyze(self, scenario, seed=None, include_timeseries=False) -> dict:
+    def analyze(self, scenario, seed=None, include_timeseries=False, use_timing=True) -> dict:
         """Pure analysis, no persistence."""
         scored = self.detector.score(generate_timeseries(scenario, seed=seed))
         recent = scored.groupby("service").tail(WINDOW_MINUTES)
@@ -54,7 +54,7 @@ class IncidentEngine:
                  for svc, r in stats.iterrows()}
         risk = incident_risk(risks, len(anomalous))
         onsets = anomaly_onsets(scored)
-        ranking = rank_root_causes(anomalous, self.graph, onsets)
+        ranking = rank_root_causes(anomalous, self.graph, onsets if use_timing else None)
         root = ranking[0]["service"] if ranking else None
         expected = SCENARIOS[scenario].root
 
@@ -77,7 +77,7 @@ class IncidentEngine:
         if include_timeseries:
             ts = scored.assign(timestamp=scored["timestamp"].dt.strftime("%Y-%m-%dT%H:%M:%S"))
             result["timeseries"] = ts.round(3).to_dict("records")
-        return result
+        return result   
 
     def run_cycle(self, scenario, seed=None, include_timeseries=False) -> dict:
         result = self.analyze(scenario, seed, include_timeseries)

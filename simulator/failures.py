@@ -30,6 +30,8 @@ SCENARIOS = {
                 latency_mult=10.0, error_add=10, requests_mult=0.6),
         Failure("Notification Failure", "Notification Service", cpu_add=15,
                 latency_mult=5.0, error_add=18, requests_mult=0.5),
+        Failure("User Service Failure", "User Service", cpu_add=35,
+                latency_mult=8.0, error_add=12, requests_mult=0.6),       
     ]
 }
 
