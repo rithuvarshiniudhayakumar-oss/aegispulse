@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from core.config import METRICS, SERVICES
-from simulator.failures import CASCADE_ERROR, CASCADE_LATENCY, SCENARIOS, attenuation_map
+from simulator.failures import (CASCADE_ERROR, CASCADE_LATENCY, PROPAGATION_DELAY, SCENARIOS, attenuation_map, hop_distance_map)
 from simulator.services import PROFILES
 
 
@@ -28,6 +28,7 @@ def generate_timeseries(scenario="Normal Operations", minutes=60, fault_start=40
     rng = np.random.default_rng(seed)
     failure = SCENARIOS[scenario]
     attenuation = attenuation_map(failure)
+    hops = hop_distance_map(failure)
     end = end if end is not None else pd.Timestamp.now().floor("min")
     start = end - pd.Timedelta(minutes=minutes)
 
@@ -35,12 +36,13 @@ def generate_timeseries(scenario="Normal Operations", minutes=60, fault_start=40
     for svc in SERVICES:
         profile = PROFILES[svc]
         att = attenuation.get(svc, 0.0)
+        svc_start = fault_start + hops.get(svc, 0) * PROPAGATION_DELAY
         for t in range(minutes):
             values = {m: float(rng.normal(*getattr(profile, m))) for m in METRICS}
-            faulted = att > 0 and t >= fault_start
+            faulted = att > 0 and t >= svc_start
             is_root = faulted and svc == failure.root
             if faulted:
-                ramp = min(1.0, (t - fault_start + 1) / 3)
+                ramp = min(1.0, (t - svc_start + 1) / 3)
                 _apply_failure(values, failure, svc == failure.root, att, ramp)
             rows.append({
                 "timestamp": start + pd.Timedelta(minutes=t),

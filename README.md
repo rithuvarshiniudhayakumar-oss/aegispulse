@@ -61,9 +61,9 @@ Measured over 10 seeds per scenario (15000 samples).
 
 | Metric | Value |
 |---|---|
-| Precision | 0.956 |
-| Recall | 0.837 |
-| F1 | 0.893 |
+| Precision | 0.952 |
+| Recall | 0.842 |
+| F1 | 0.894 |
 | False positive rate | 0.0059 |
 | False alarms on normal operations | 0.0 |
 
