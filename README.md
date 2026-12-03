@@ -12,9 +12,9 @@
 
 *Topology view during a Database Overload. Colour is the anomaly score, and the red ring marks the likely root cause.*
 
-**[Live demo](https://aegispulse-u3bvhu4shhyhvzejutt9fq.streamlit.app/)** (free tier: the first load can take up to a minute while the API wakes up)
+**[Live demo](https://aegispulse-u3bvhu4shhyhvzejutt9fq.streamlit.app/)** (free tier: the first load can take up to a minute while the API wakes up).
 
-*Topology view during a Database Overload. Colour is the anomaly score, and the red ring marks the likely root cause.*
+
 
 ## What it does
 
