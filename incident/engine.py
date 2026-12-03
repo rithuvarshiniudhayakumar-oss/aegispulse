@@ -4,7 +4,7 @@ from core.logging import get_logger
 from intelligence.anomaly_detection import build_default_detector
 from intelligence.evaluation import evaluate_detector
 from intelligence.risk_scoring import classify_severity, incident_risk, service_risk
-from intelligence.root_cause import rank_root_causes
+from intelligence.root_cause import anomaly_onsets, rank_root_causes
 from simulator.failures import SCENARIOS
 from simulator.services import PROFILES, build_graph
 from simulator.telemetry import generate_timeseries
@@ -53,7 +53,8 @@ class IncidentEngine:
                                    PROFILES[svc].latency[0])
                  for svc, r in stats.iterrows()}
         risk = incident_risk(risks, len(anomalous))
-        ranking = rank_root_causes(anomalous, self.graph)
+        onsets = anomaly_onsets(scored)
+        ranking = rank_root_causes(anomalous, self.graph, onsets)
         root = ranking[0]["service"] if ranking else None
         expected = SCENARIOS[scenario].root
 
